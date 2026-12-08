@@ -1,5 +1,5 @@
 // Speichert alle Dateien des Spiels auf dem Gerät, damit es ohne Internet läuft.
-const CACHE='denksport-v1';
+const CACHE='denksport-v2';
 const FILES=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png',
   'fredoka-latin-600-normal.woff2','nunito-latin-500-normal.woff2','nunito-latin-700-normal.woff2','nunito-latin-800-normal.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
