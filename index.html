@@ -42,8 +42,8 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 4px 12px}
 h1{font:600 28px/1.05 Fredoka,system-ui,sans-serif;margin:0;letter-spacing:.2px}
 .daily{font-size:14px;color:#b9d6cf;white-space:nowrap}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:rgba(0,0,0,.22);padding:5px;border-radius:18px}
-.tab{border:0;background:transparent;border-radius:14px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:800;font-size:15px;color:#cfe3de}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:rgba(0,0,0,.22);padding:5px;border-radius:18px}
+.tab{border:0;background:transparent;border-radius:14px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:800;font-size:13px;line-height:1.1;text-align:center;padding:4px 2px;color:#cfe3de}
 .tab svg{width:22px;height:22px;flex:none}
 .tab[aria-selected=true]{background:var(--card);color:var(--line);box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .levels{display:flex;gap:6px;justify-content:center;margin:12px 0 14px}
@@ -55,8 +55,9 @@ h1{font:600 28px/1.05 Fredoka,system-ui,sans-serif;margin:0;letter-spacing:.2px}
   <div class="top"><h1>Denksport</h1><span class="daily" id="label">Tagesrätsel</span></div>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-g="kronen" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="#ffb81f" stroke="#5a3d00" stroke-width="1.4" stroke-linejoin="round"/></svg>Kronen</button>
-    <button class="tab" role="tab" data-g="sonne" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="7" cy="9" r="5" fill="#ffb81f"/><path d="M16 9a6.5 6.5 0 1 0 6 9 5.2 5.2 0 0 1-6-9z" fill="#7d8cf0"/></svg>Sonne &amp; Mond</button>
+    <button class="tab" role="tab" data-g="sonne" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="7" cy="9" r="5" fill="#ffb81f"/><path d="M16 9a6.5 6.5 0 1 0 6 9 5.2 5.2 0 0 1-6-9z" fill="#7d8cf0"/></svg>Sonne/Mond</button>
     <button class="tab" role="tab" data-g="faden" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M5 5h8v6H7v8h12" fill="none" stroke="#ff6a4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="5" r="3" fill="currentColor"/><circle cx="19" cy="19" r="3" fill="currentColor"/></svg>Faden</button>
+    <button class="tab" role="tab" data-g="flicken" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="11" height="8" rx="2" fill="#a6d0f3" stroke="currentColor" stroke-width="1.6"/><rect x="15" y="2.5" width="6.5" height="19" rx="2" fill="#fbdc7e" stroke="currentColor" stroke-width="1.6"/><rect x="2.5" y="12" width="11" height="9.5" rx="2" fill="#f7b2a0" stroke="currentColor" stroke-width="1.6"/></svg>Flicken</button>
   </div>
   <div class="levels" id="levels">
     <button class="lv" data-l="0" aria-pressed="true">Leicht</button>
@@ -77,6 +78,11 @@ h1{font:600 28px/1.05 Fredoka,system-ui,sans-serif;margin:0;letter-spacing:.2px}
 .sign{position:absolute;width:clamp(16px,4.4vw,22px);height:clamp(16px,4.4vw,22px);transform:translate(-50%,-50%);border-radius:50%;background:var(--card);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font:800 clamp(11px,3vw,14px)/1 Nunito,sans-serif;color:var(--line);z-index:3;pointer-events:none}
 .num{width:62%;height:62%;border-radius:50%;background:var(--line);color:#fff;display:flex;align-items:center;justify-content:center;font:800 clamp(13px,4vw,20px)/1 Nunito,sans-serif;z-index:2}
 .num.hit{background:var(--acc)}
+.patch{position:absolute;border-radius:10px;border:2.5px solid rgba(27,43,41,.55);box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+.patch.bad{background:rgba(140,140,140,.18);border:2.5px dashed #d62828}
+.patch.draft{background:rgba(255,106,77,.18);border:2.5px dashed #ff6a4d}
+.clue{display:flex;align-items:center;justify-content:center;background:#fffdf8;border:2.5px solid #1b2b29;border-radius:6px;font:800 clamp(13px,3.6vw,17px)/1 Nunito,sans-serif;color:#1b2b29}
+.clue.s-q{width:46%;height:46%}.clue.s-h{width:36%;height:58%}.clue.s-b{width:60%;height:38%}.clue.s-a{width:50%;height:50%;border-radius:50%}
 .pathsvg{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);pointer-events:none}
 .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
 .win{position:absolute;inset:0;border-radius:14px;background:rgba(16,40,38,.82);backdrop-filter:blur(2px);display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;text-align:center;padding:20px;z-index:5;animation:pop .35s ease-out}
@@ -277,16 +283,70 @@ function fadenGen(n,r,level){
 }
 
 
+// ---------- Flicken (Patches-like) ----------
+// shape: 'q' Quadrat, 'h' hoch, 'b' breit, 'a' beliebig
+function flShape(w,h){return w===h?'q':h>w?'h':'b'}
+function flFits(sh,w,h){return sh==='a'||flShape(w,h)===sh}
+function flSolve(n,clues,limit){ // clues: [{x,y,a,s}]
+  const own=new Array(n*n).fill(-1);clues.forEach((c,i)=>own[c.y*n+c.x]=i);
+  const cov=new Uint8Array(n*n);let count=0,sol=null;const cur=[];
+  (function go(){
+    if(count>=limit)return;
+    let f=-1;for(let i=0;i<n*n;i++)if(!cov[i]){f=i;break}
+    if(f<0){count++;if(!sol)sol=cur.slice();return}
+    const y0=f/n|0,x0=f%n;
+    for(let h=1;y0+h<=n;h++){
+      for(let w=1;x0+w<=n;w++){
+        let ok=true,clue=-1;
+        for(let y=y0;y<y0+h&&ok;y++)for(let x=x0;x<x0+w;x++){const k=y*n+x;if(cov[k]){ok=false;break}if(own[k]>=0){if(clue>=0){ok=false;break}clue=own[k]}}
+        if(!ok)break; // wider will also fail
+        if(clue<0)continue;const c=clues[clue];
+        if(w*h>c.a)break;
+        if(w*h!==c.a||!flFits(c.s,w,h))continue;
+        for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++)cov[y*n+x]=1;
+        cur.push({x:x0,y:y0,w,h});go();cur.pop();
+        for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++)cov[y*n+x]=0;
+        if(count>=limit)return;
+      }
+    }
+  })();
+  return{count,sol};
+}
+function flPartition(n,r,maxA){
+  const cov=new Uint8Array(n*n),rects=[];
+  for(let i=0;i<n*n;i++){if(cov[i])continue;const y0=i/n|0,x0=i%n;const opts=[];
+    for(let h=1;y0+h<=n;h++)for(let w=1;x0+w<=n;w++){if(w*h>maxA)continue;let ok=true;
+      for(let y=y0;y<y0+h&&ok;y++)for(let x=x0;x<x0+w;x++)if(cov[y*n+x]){ok=false;break}
+      if(ok&&w*h>=2)opts.push([w,h])}
+    if(!opts.length)return null;
+    const [w,h]=opts[Math.floor(r()*opts.length)];
+    for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++)cov[y*n+x]=1;rects.push({x:x0,y:y0,w,h})}
+  return rects;
+}
+function flickenGen(n,r,level){
+  const maxA=[6,8,9][level];
+  for(let t=0;t<3000;t++){
+    const rects=flPartition(n,r,maxA);if(!rects)continue;
+    const clues=rects.map(R=>({x:R.x+Math.floor(r()*R.w),y:R.y+Math.floor(r()*R.h),a:R.w*R.h,s:flShape(R.w,R.h)}));
+    if(flSolve(n,clues,2).count!==1)continue;
+    const frac=[0.15,0.4,0.7][level];const order=shuffle([...clues.keys()],r);let made=0;
+    for(const i of order){if(made>=Math.round(clues.length*frac))break;const old=clues[i].s;clues[i].s='a';
+      if(flSolve(n,clues,2).count!==1)clues[i].s=old;else made++}
+    return{n,clues,sol:rects};
+  }
+  return null;
+}
 </script>
 <script>
 {
 const $=s=>document.querySelector(s);
 const board=$('#board'),win=$('#win');
 const COLORS=['#f7b2a0','#fbdc7e','#b3e0a3','#a6d0f3','#d4b5f0','#f6c0de','#c8ccd6','#f3cd96'];
-const SIZE={kronen:[6,7,8],sonne:[6,6,6],faden:[5,6,7]};
+const SIZE={kronen:[6,7,8],sonne:[6,6,6],faden:[5,6,7],flicken:[5,6,7]};
 const RULES={
  kronen:['Kronen',['Setze in jede Zeile, jede Spalte und jedes Farbfeld genau eine Krone.','Zwei Kronen dürfen sich nicht berühren, auch nicht schräg.'],'Einmal tippen setzt ein ×, zweimal eine Krone. Mit dem Finger über das Brett wischen markiert mehrere Felder mit ×.'],
  sonne:['Sonne & Mond',['Fülle jedes Feld mit einer Sonne oder einem Mond.','Jede Zeile und jede Spalte hat gleich viele Sonnen wie Monde.','Nie mehr als zwei gleiche Symbole direkt nebeneinander oder untereinander.','= heißt: beide Felder gleich. × heißt: beide Felder verschieden.'],'Tippen wechselt zwischen Sonne, Mond und leer. Graue Felder sind vorgegeben.'],
+ flicken:['Flicken',['Teile das ganze Brett in Rechtecke auf, ohne Lücken und ohne Überlappungen.','Jedes Rechteck enthält genau eine Zahl. Die Zahl sagt, wie viele Felder das Rechteck hat.','Das Symbol um die Zahl gibt die Form vor: Quadrat, hohes Rechteck, breites Rechteck oder Kreis für beliebige Form (auch Quadrat).'],'Ziehe mit dem Finger von einer Ecke zur anderen, um ein Rechteck zu legen. Tippen auf ein Rechteck entfernt es. Passt ein Rechteck nicht zu seiner Zahl, wird es rot gestrichelt.'],
  faden:['Faden',['Ziehe einen Faden durch alle Felder des Bretts.','Starte bei 1 und triff die Zahlen der Reihe nach, bis zur letzten.','Dicke Striche sind Wände, durch die der Faden nicht darf.'],'Bei 1 ansetzen und ziehen. Zurückziehen nimmt Schritte zurück, Tippen auf ein Feld im Faden kürzt ihn bis dorthin.']};
 const st={game:'kronen',level:0,p:null,s:null,hist:[],t0:0,done:false,hinted:false,daily:true,elapsed:0};
 let tick=null;
@@ -309,10 +369,11 @@ function newPuzzle(daily){
     const r=rng(seed),n=SIZE[st.game][st.level];let p=null;
     if(st.game==='kronen')p=kronenGen(n,r);
     else if(st.game==='sonne')p=tangoGen(n,r,st.level);
+    else if(st.game==='flicken')p=flickenGen(n,r,st.level);
     else p=fadenGen(n,r,st.level);
     if(!p){board.innerHTML='<div class="msg">Bitte nochmal „Neues Rätsel“ tippen.</div>';return}
     st.p=p;st.hist=[];st.done=false;st.hinted=false;
-    st.s=st.game==='faden'?[]:(st.game==='sonne'?p.giv.slice():new Array(n*n).fill(0));
+    st.s=(st.game==='faden'||st.game==='flicken')?[]:(st.game==='sonne'?p.giv.slice():new Array(n*n).fill(0));
     st.t0=Date.now();st.elapsed=0;clearInterval(tick);tick=setInterval(showTime,500);showTime();
     const d=new Date();$('#label').textContent=daily?'Tagesrätsel '+d.getDate()+'.'+(d.getMonth()+1)+'.':'Freies Rätsel';
     build();render();showBest();
@@ -324,6 +385,14 @@ function showBest(){const b=load('denksport-best',{})[st.game+st.level];$('#best
 // ---------- build static board ----------
 function build(){
   const n=st.p.n,g=st.game;let h='';
+  if(g==='flicken'){
+    const gs='grid-template-columns:repeat('+n+',minmax(0,1fr));grid-template-rows:repeat('+n+',minmax(0,1fr))';
+    h='<div class="grid" id="bg" style="'+gs+'">'+Array.from({length:n*n},(_,i)=>'<div class="cell" style="background:#fffdf8;border-width:0 '+(i%n<n-1?1:0)+'px '+((i/n|0)<n-1?1:0)+'px 0;border-color:rgba(27,43,41,.16)"></div>').join('')+'</div>';
+    h+='<div id="patches" style="position:absolute;inset:8px;pointer-events:none"></div>';
+    const at={};st.p.clues.forEach((c,ix)=>at[c.y*n+c.x]=ix);
+    h+='<div class="grid" style="'+gs+';pointer-events:none;z-index:3">'+Array.from({length:n*n},(_,i)=>{const ix=at[i];if(ix===undefined)return'<div class="cell" style="border:0"></div>';const c=st.p.clues[ix];return'<div class="cell" style="border:0"><span class="clue s-'+c.s+'">'+c.a+'</span></div>'}).join('')+'</div>';
+    board.innerHTML=h;return;
+  }
   if(g==='faden'){
     h='<div class="grid" id="bg" style="grid-template-columns:repeat('+n+',minmax(0,1fr));grid-template-rows:repeat('+n+',minmax(0,1fr))">'+Array.from({length:n*n},(_,i)=>'<div class="cell" data-i="'+i+'" style="border-width:0 '+(i%n<n-1?1:0)+'px '+((i/n|0)<n-1?1:0)+'px 0;border-color:rgba(27,43,41,.14)"></div>').join('')+'</div>';
     h+='<svg class="pathsvg" id="psvg" viewBox="0 0 '+n+' '+n+'" preserveAspectRatio="none"></svg>';
@@ -370,6 +439,12 @@ function render(){
   else if(g==='sonne'){const bad=sonneBad();document.querySelectorAll('#cg .cell').forEach((c,i)=>{const v=st.s[i];
       c.innerHTML=v===1?ICON.sun:v===2?ICON.moon:'';c.classList.toggle('bad',bad.has(i))});
     if(!bad.size&&st.s.every(v=>v))finish()}
+  else if(g==='flicken'){const pv=flCheck(),pc=document.getElementById('patches');let out='';
+    const box=(R,cls,bg)=>'<div class="patch '+cls+'" style="left:calc('+R.x+'*100%/'+n+' + 3px);top:calc('+R.y+'*100%/'+n+' + 3px);width:calc('+R.w+'*100%/'+n+' - 6px);height:calc('+R.h+'*100%/'+n+' - 6px);'+(bg?'background:'+bg:'')+'"></div>';
+    st.s.forEach((R,i)=>{const v=pv.info[i];out+=box(R,v.ok?'ok':'bad',v.ok?COLORS[v.clue%COLORS.length]:'')});
+    if(st.draft)out+=box(st.draft,'draft','');
+    pc.innerHTML=out;
+    if(pv.covered===n*n&&pv.info.every(v=>v.ok))finish()}
   else{const P=st.s,set=new Set(P);
     document.querySelectorAll('#bg .cell').forEach((c,i)=>c.style.background=set.has(i)?'#ffe0d6':'#fffdf8');
     const pts=P.map(i=>(i%n+.5)+','+((i/n|0)+.5)).join(' ');
@@ -379,6 +454,12 @@ function render(){
     const K=Math.max(...Object.values(st.p.nums));const end=+Object.keys(st.p.nums).find(k=>st.p.nums[k]===K);
     if(P.length===n*n&&head===end)finish()}
 }
+function flCheck(){const n=st.p.n,cl=st.p.clues;let covered=0;
+  const info=st.s.map(R=>{covered+=R.w*R.h;const inside=cl.map((c,i)=>i).filter(i=>{const c=cl[i];return c.x>=R.x&&c.x<R.x+R.w&&c.y>=R.y&&c.y<R.y+R.h});
+    if(inside.length!==1)return{ok:false,clue:-1};const c=cl[inside[0]];return{ok:c.a===R.w*R.h&&flFits(c.s,R.w,R.h),clue:inside[0]}});
+  return{info,covered}}
+function flRect(a,b){const n=st.p.n,ay=a/n|0,ax=a%n,by=b/n|0,bx=b%n;return{x:Math.min(ax,bx),y:Math.min(ay,by),w:Math.abs(ax-bx)+1,h:Math.abs(ay-by)+1}}
+function flOverlap(A,B){return A.x<B.x+B.w&&B.x<A.x+A.w&&A.y<B.y+B.h&&B.y<A.y+A.h}
 function finish(){if(st.done)return;st.done=true;showTime();clearInterval(tick);
   const key=st.game+st.level,best=load('denksport-best',{});let rec='';
   if(!st.hinted&&(!best[key]||st.elapsed<best[key])){best[key]=Math.max(1,Math.round(st.elapsed));save('denksport-best',best);rec=' Neue Bestzeit!'}
@@ -391,6 +472,7 @@ function cellAt(e){const r=board.getBoundingClientRect(),n=st.p.n,w=r.width-16;c
 function snap(){st.hist.push(JSON.stringify(st.s));if(st.hist.length>300)st.hist.shift()}
 let drag=null;
 board.addEventListener('pointerdown',e=>{if(!st.p||st.done)return;const c=cellAt(e);if(c<0)return;board.setPointerCapture(e.pointerId);e.preventDefault();
+  if(st.game==='flicken'){snap();drag={fl:true,start:c,moved:false};st.draft=flRect(c,c);render();return}
   if(st.game==='kronen'){snap();drag={start:c,moved:false}}
   else if(st.game==='sonne'){if(st.p.giv[c])return;snap();st.s[c]=(st.s[c]+1)%3;render()}
   else{snap();const P=st.s,k=P.indexOf(c);
@@ -399,10 +481,16 @@ board.addEventListener('pointerdown',e=>{if(!st.p||st.done)return;const c=cellAt
 });
 board.addEventListener('pointermove',e=>{if(!drag||st.done)return;const c=cellAt(e);if(c<0)return;
   if(drag.faden){stepTo(c);render();return}
+  if(drag.fl){if(c!==drag.start)drag.moved=true;st.draft=flRect(drag.start,c);render();return}
   if(c!==drag.start){if(!drag.moved){drag.moved=true;if(!st.s[drag.start])st.s[drag.start]=1}if(!st.s[c])st.s[c]=1;render()}
 });
-function endDrag(){if(!drag)return;if(st.game==='kronen'&&!drag.moved){const c=drag.start;st.s[c]=(st.s[c]+1)%3;render()}
+function endDrag(){if(!drag)return;
+  if(drag.fl){const D=st.draft;st.draft=null;const n=st.p.n,sx=drag.start%n,sy=drag.start/n|0;
+    if(!drag.moved){const k=st.s.findIndex(R=>sx>=R.x&&sx<R.x+R.w&&sy>=R.y&&sy<R.y+R.h);if(k>=0)st.s.splice(k,1)}
+    else if(D){st.s=st.s.filter(R=>!flOverlap(R,D));st.s.push(D)}
+    render()}if(st.game==='kronen'&&!drag.moved){const c=drag.start;st.s[c]=(st.s[c]+1)%3;render()}
   const last=st.hist[st.hist.length-1];if(last===JSON.stringify(st.s))st.hist.pop();drag=null}
+board.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
 board.addEventListener('pointerup',endDrag);board.addEventListener('pointercancel',endDrag);
 function canGo(a,b){const n=st.p.n,N=n*n,P=st.s;if(P.includes(b))return false;const ay=a/n|0,ax=a%n,by=b/n|0,bx=b%n;
   if(Math.abs(ay-by)+Math.abs(ax-bx)!==1)return false;if(st.p.walls.includes(Math.min(a,b)*N+Math.max(a,b)))return false;
@@ -417,12 +505,13 @@ function stepTo(c){const P=st.s,n=st.p.n;if(!P.length)return;
 
 // ---------- buttons ----------
 $('#undo').onclick=()=>{if(st.done||!st.hist.length)return;st.s=JSON.parse(st.hist.pop());render()};
-$('#reset').onclick=()=>{if(st.done)return;snap();st.s=st.game==='faden'?[]:st.game==='sonne'?st.p.giv.slice():st.s.map(()=>0);render()};
+$('#reset').onclick=()=>{if(st.done)return;snap();st.s=(st.game==='faden'||st.game==='flicken')?[]:st.game==='sonne'?st.p.giv.slice():st.s.map(()=>0);render()};
 $('#new').onclick=()=>newPuzzle(false);$('#winNext').onclick=()=>newPuzzle(false);
 $('#hint').onclick=()=>{if(st.done||!st.p)return;snap();st.hinted=true;const n=st.p.n,g=st.game;
   if(g==='kronen'){for(let r=0;r<n;r++){const ok=r*n+st.p.sol[r];let fixed=false;
       for(let x=0;x<n;x++){const i=r*n+x;if(st.s[i]===2&&i!==ok){st.s[i]=1;fixed=true}}
       if(fixed)break;if(st.s[ok]!==2){st.s[ok]=2;for(let x=0;x<n;x++)if(x!==st.p.sol[r]&&!st.s[r*n+x])st.s[r*n+x]=1;break}}}
+  else if(g==='flicken'){const R=st.p.sol.find(S=>!st.s.some(U=>U.x===S.x&&U.y===S.y&&U.w===S.w&&U.h===S.h));if(R){st.s=st.s.filter(U=>!flOverlap(U,R));st.s.push(R)}}
   else if(g==='sonne'){const sol=st.p.sol;let i=st.s.findIndex((v,k)=>v&&v!==sol[k]);if(i<0)i=st.s.findIndex(v=>!v);if(i>=0)st.s[i]=sol[i]}
   else{const sol=st.p.sol;let k=0;while(k<st.s.length&&st.s[k]===sol[k])k++;st.s=sol.slice(0,Math.min(sol.length,k+1))}
   render()};
