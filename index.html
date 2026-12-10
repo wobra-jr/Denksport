@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#14403d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -27,6 +27,8 @@
 :root{color-scheme:light dark;--bg:light-dark(#e6efe9,#0d1f1e);--shell:light-dark(#14403d,#123432);--ink:light-dark(#10211f,#e8f1ee);--on:#f3f7f2;--muted:light-dark(#4b605c,#9db3ad);--card:light-dark(#fffdf8,#f4f1e8);--line:#1b2b29;--acc:#ff6a4d;--sun:#ffb81f;--moon:#5468d4;--ok:#2f9e6e}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
+button,.board,.fc,.nav{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
@@ -66,7 +68,8 @@ h1{font:600 28px/1.05 Fredoka,system-ui,sans-serif;margin:0;letter-spacing:.2px}
 .stage{position:relative;width:min(100%,480px);margin:0 auto}
 .board{position:relative;aspect-ratio:1;background:var(--card);border-radius:14px;padding:8px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12),0 3px 0 rgba(0,0,0,.25);touch-action:none;user-select:none;-webkit-user-select:none}
 .grid{position:absolute;inset:8px;display:grid;border-radius:6px;overflow:hidden}
-.cell{position:relative;display:flex;align-items:center;justify-content:center;border-style:solid}
+.cell{position:relative;display:flex;align-items:center;justify-content:center;border-style:solid;overflow:hidden;min-height:0}
+.cell svg{position:absolute;inset:16%;width:68%;height:68%}
 .cell svg{width:68%;height:68%}
 .x{color:#3b4a48;font:700 clamp(14px,4vw,22px)/1 Nunito,sans-serif;opacity:.55}
 .bad{background-image:repeating-linear-gradient(45deg,rgba(214,40,40,.28) 0 5px,transparent 5px 10px)!important}
@@ -322,15 +325,15 @@ function showBest(){const b=load('denksport-best',{})[st.game+st.level];$('#best
 function build(){
   const n=st.p.n,g=st.game;let h='';
   if(g==='faden'){
-    h='<div class="grid" id="bg" style="grid-template-columns:repeat('+n+',1fr)">'+Array.from({length:n*n},(_,i)=>'<div class="cell" data-i="'+i+'" style="border-width:0 '+(i%n<n-1?1:0)+'px '+((i/n|0)<n-1?1:0)+'px 0;border-color:rgba(27,43,41,.14)"></div>').join('')+'</div>';
+    h='<div class="grid" id="bg" style="grid-template-columns:repeat('+n+',minmax(0,1fr));grid-template-rows:repeat('+n+',minmax(0,1fr))">'+Array.from({length:n*n},(_,i)=>'<div class="cell" data-i="'+i+'" style="border-width:0 '+(i%n<n-1?1:0)+'px '+((i/n|0)<n-1?1:0)+'px 0;border-color:rgba(27,43,41,.14)"></div>').join('')+'</div>';
     h+='<svg class="pathsvg" id="psvg" viewBox="0 0 '+n+' '+n+'" preserveAspectRatio="none"></svg>';
-    h+='<div class="grid" id="fg" style="grid-template-columns:repeat('+n+',1fr);pointer-events:none">'+Array.from({length:n*n},(_,i)=>{const o=st.p.nums[i];return'<div class="cell" style="border:0">'+(o?'<span class="num" data-o="'+o+'">'+o+'</span>':'')+'</div>'}).join('')+'</div>';
+    h+='<div class="grid" id="fg" style="grid-template-columns:repeat('+n+',minmax(0,1fr));grid-template-rows:repeat('+n+',minmax(0,1fr));pointer-events:none">'+Array.from({length:n*n},(_,i)=>{const o=st.p.nums[i];return'<div class="cell" style="border:0">'+(o?'<span class="num" data-o="'+o+'">'+o+'</span>':'')+'</div>'}).join('')+'</div>';
     // walls
     let w='';const N=n*n;for(const e of st.p.walls){const a=Math.floor(e/N),b=e%N,ay=a/n|0,ax=a%n;
       if(b===a+1)w+='<line x1="'+(ax+1)+'" y1="'+ay+'" x2="'+(ax+1)+'" y2="'+(ay+1)+'"/>';else w+='<line x1="'+ax+'" y1="'+(ay+1)+'" x2="'+(ax+1)+'" y2="'+(ay+1)+'"/>'}
     h+='<svg class="pathsvg" viewBox="0 0 '+n+' '+n+'" preserveAspectRatio="none" style="z-index:4"><g stroke="#1b2b29" stroke-width=".1" stroke-linecap="round">'+w+'</g></svg>';
   }else{
-    h='<div class="grid" id="cg" style="grid-template-columns:repeat('+n+',1fr)">';
+    h='<div class="grid" id="cg" style="grid-template-columns:repeat('+n+',minmax(0,1fr));grid-template-rows:repeat('+n+',minmax(0,1fr))">';
     for(let i=0;i<n*n;i++){const y=i/n|0,x=i%n;let style='';
       if(g==='kronen'){const R=st.p.reg,t=y>0&&R[i-n]!==R[i],l=x>0&&R[i-1]!==R[i],sh=[];
         if(y>0&&!t)sh.push('inset 0 1px 0 rgba(27,43,41,.18)');if(x>0&&!l)sh.push('inset 1px 0 0 rgba(27,43,41,.18)');
@@ -719,6 +722,14 @@ show(load('ds-view','raetsel'));
 }
 </script>
 
+<script>
+// Kein Zoomen: Doppeltippen und Zwei-Finger-Zoom abfangen
+{let last=0;
+document.addEventListener('touchend',e=>{const now=Date.now();if(now-last<350&&!e.target.closest('input'))e.preventDefault();last=now},{passive:false});
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});}
+</script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}</script>
 </body>
 </html>
